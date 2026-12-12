@@ -13,24 +13,24 @@ fs.mkdirSync(path.join(OUT_DIR, 'food'), { recursive: true });
 fs.mkdirSync(path.join(ROOT, 'public', 'icons'), { recursive: true });
 
 const DRINK_FILES = [
-  { src: '20-13- 封面.jpg', out: '01-cover.webp', heightCm: 13.0 },
-  { src: '20-14.5-无酒精与咖啡 乌蒙小野.jpg', out: '02-coffee-mocktail.webp', heightCm: 14.5 },
-  { src: '20-16-小众经典鸡尾酒.jpg', out: '03-rare-classics.webp', heightCm: 16.0 },
-  { src: '20-17.5- 好奇心选集.jpg', out: '04-curiosity.webp', heightCm: 17.5 },
-  { src: '20-19-十年之选.jpg', out: '05-decade.webp', heightCm: 19.0 },
-  { src: '20-20.5-上新鸡尾酒2026.9.22.jpg', out: '06-seasonal.webp', heightCm: 20.5 },
-  { src: '20-22-8-精酿啤酒-觉悟上架.jpg', out: '07-craft-beer.webp', heightCm: 22.0 },
-  { src: '20-23.5-9 自然酒.jpg', out: '08-natural-wine-1.webp', heightCm: 23.5 },
-  { src: '20-25-9 自然酒2.jpg', out: '09-natural-wine-2.webp', heightCm: 25.0 },
-  { src: '20-26.5- 威士忌.jpg', out: '10-whisky.webp', heightCm: 26.5 },
+  { src: '20-13- 封面.jpg', out: 'drink_01.webp', heightCm: 13.0 },
+  { src: '20-14.5-无酒精与咖啡 乌蒙小野.jpg', out: 'drink_02.webp', heightCm: 14.5 },
+  { src: '20-16-小众经典鸡尾酒.jpg', out: 'drink_03.webp', heightCm: 16.0 },
+  { src: '20-17.5- 好奇心选集.jpg', out: 'drink_04.webp', heightCm: 17.5 },
+  { src: '20-19-十年之选.jpg', out: 'drink_05.webp', heightCm: 19.0 },
+  { src: '20-20.5-上新鸡尾酒2026.9.22.jpg', out: 'drink_06.webp', heightCm: 20.5 },
+  { src: '20-22-8-精酿啤酒-觉悟上架.jpg', out: 'drink_07.webp', heightCm: 22.0 },
+  { src: '20-23.5-9 自然酒.jpg', out: 'drink_08.webp', heightCm: 23.5 },
+  { src: '20-25-9 自然酒2.jpg', out: 'drink_09.webp', heightCm: 25.0 },
+  { src: '20-26.5- 威士忌.jpg', out: 'drink_10.webp', heightCm: 26.5 },
 ];
 
 const FOOD_FILES = [
-  { src: '7d1551afdde54cf63d53d91c3eb3a1f5.jpg', out: '01-cover.webp' },
-  { src: 'a30d4a88a3959b5fbf2c46b8f51c04b3.jpg', out: '02-left.webp' },
-  { src: '9bacd44c3a5f1b659751d825bbba3c53.jpg', out: '03-center.webp' },
-  { src: 'd51069df049317780f167466ca1c4fce.jpg', out: '04-right.webp' },
-  { src: '9b80754e98d05b7e94b43ce5e3a6f4ce.jpg', out: '05-guide.webp' },
+  { src: '7d1551afdde54cf63d53d91c3eb3a1f5.jpg', out: 'food_01.webp' },
+  { src: 'a30d4a88a3959b5fbf2c46b8f51c04b3.jpg', out: 'food_02.webp' },
+  { src: '9bacd44c3a5f1b659751d825bbba3c53.jpg', out: 'food_03.webp' },
+  { src: 'd51069df049317780f167466ca1c4fce.jpg', out: 'food_04.webp' },
+  { src: '9b80754e98d05b7e94b43ce5e3a6f4ce.jpg', out: 'food_05.webp' },
 ];
 
 async function encodeAdaptiveWebP(inputPath, outputPath, maxWidth, maxKB = 345) {

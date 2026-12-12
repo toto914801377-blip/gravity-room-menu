@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "update": "node scripts/update-menu.mjs",
     "optimize": "node scripts/optimize-images.mjs",
     "qr": "node scripts/generate-qrcode.mjs"
   },
