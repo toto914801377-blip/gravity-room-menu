@@ -34,7 +34,8 @@ async function generate() {
   const boxSize = Math.round(canvasSize * 0.225);
   const boxRadius = Math.round(boxSize * 0.18);
   const boxPos = Math.round((canvasSize - boxSize) / 2);
-  const logoPadding = Math.round(boxSize * 0.13);
+  // assets/logo.png 自身已预留约 12% 留白，此处只需极小外边距即可让 Logo 饱满居中且四周留有纯白安全区
+  const logoPadding = Math.round(boxSize * 0.035);
   const logoInnerSize = boxSize - logoPadding * 2;
   const logoPos = boxPos + logoPadding;
 
