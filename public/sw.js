@@ -7,7 +7,7 @@
    3. 核心页面（HTML/CSS/JS）：Stale-While-Revalidate（离线 0ms 秒开 + 有网后台静默升级）
    ========================================================================== */
 
-const SHELL_CACHE = 'gravity-shell-v2.0.0';
+const SHELL_CACHE = 'gravity-shell-v2.1.0';
 const CONFIG_CACHE = 'gravity-config-v2.0.0';
 const IMAGE_CACHE_PREFIX = 'gravity-menu-images-';
 
@@ -143,6 +143,9 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // 管理后台（/admin）与接口（/api/*）永不离线缓存，确保实时直连服务端
+  if (url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/')) return;
 
   // 1. menu-config.json -> Network-First（有网优先检查更新，弱网超时/断网立即读缓存）
   if (url.pathname.endsWith('/menu-config.json')) {

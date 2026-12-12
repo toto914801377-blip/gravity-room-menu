@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#171310" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>门店菜单管理 · GRAVITY ROOM</title>
+  <link rel="icon" type="image/png" href="../icons/icon-192.png" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- 登录验证屏 -->
+  <section class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <img src="../icons/icon-192.png" alt="GRAVITY ROOM" class="brand-badge" />
+      <h1 class="login-title">GRAVITY ROOM · 质引力</h1>
+      <p class="login-sub">手机端菜单管理后台</p>
+
+      <div class="setup-notice" id="setupNotice" hidden>
+        <strong>提示：</strong>请先在 Cloudflare Pages 控制台 → 设置 → 环境变量 中添加 <code>ADMIN_PASSWORD</code>（门店管理密码）与 <code>GITHUB_TOKEN</code> 后即可在手机端一键发布。
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <input
+          type="password"
+          id="passwordInput"
+          class="text-input login-input"
+          placeholder="请输入门店管理密码"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit" class="btn-primary login-btn" id="loginBtn">进入管理后台</button>
+      </form>
+      <p class="login-error" id="loginError" role="alert"></p>
+      <a href="../" class="back-menu-link">返回线上菜单首页</a>
+    </div>
+  </section>
+
+  <!-- 后台管理主界面 -->
+  <div class="admin-app" id="adminApp" hidden>
+    <header class="admin-header">
+      <div class="header-top">
+        <div class="header-brand">
+          <span class="header-title">菜单管理后台</span>
+          <span class="version-chip" id="versionChip">版本 —</span>
+        </div>
+        <div class="header-actions">
+          <a href="../" target="_blank" rel="noopener" class="header-link">预览菜单</a>
+          <button type="button" class="header-link" id="logoutBtn">退出</button>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn is-active" data-tab="drinks" role="tab" aria-selected="true">门店酒单</button>
+        <button type="button" class="tab-btn" data-tab="food" role="tab" aria-selected="false">门店餐单</button>
+      </div>
+    </header>
+
+    <!-- 发布结果提示条 -->
+    <div class="status-banner" id="statusBanner" hidden></div>
+
+    <main class="admin-main">
+      <!-- 酒单管理面板 -->
+      <section class="tab-panel is-active" id="panelDrinks">
+        <div class="section-bar">
+          <span class="section-hint">选图后自动在手机压缩为 1600px 高清 WebP</span>
+          <button type="button" class="btn-ghost-sm" id="autoHeightBtn">重排等距高度</button>
+        </div>
+
+        <div class="cards-list" id="drinksList"></div>
+
+        <button type="button" class="btn-add-page" id="addDrinkBtn">＋ 新增一页酒单</button>
+      </section>
+
+      <!-- 餐单管理面板 -->
+      <section class="tab-panel" id="panelFood">
+        <div class="section-bar">
+          <span class="section-hint">三折页封面、三页内页与店铺指南可直接从相册替换</span>
+        </div>
+
+        <div class="cards-list" id="foodList"></div>
+      </section>
+    </main>
+
+    <!-- 底部悬浮发布栏 -->
+    <footer class="publish-bar">
+      <div class="publish-meta">
+        <span class="publish-summary" id="publishSummary">尚未修改内容</span>
+      </div>
+      <button type="button" class="btn-primary publish-btn" id="publishBtn" disabled>一键发布上线</button>
+    </footer>
+  </div>
+
+  <!-- 隐藏的手机相册选择器 -->
+  <input type="file" id="hiddenFileInput" accept="image/*" hidden />
+
+  <script src="./admin.js" defer></script>
+</body>
+</html>
