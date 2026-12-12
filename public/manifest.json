@@ -1,0 +1,26 @@
+{
+  "name": "GRAVITY ROOM · 质引力",
+  "short_name": "质引力菜单",
+  "description": "GRAVITY ROOM · 质引力 全时段餐酒空间线上交互式菜单",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#211a14",
+  "theme_color": "#211a14",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "gravity-menu",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "optimize": "node scripts/optimize-images.mjs",
+    "qr": "node scripts/generate-qrcode.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6"
+  }
+}
