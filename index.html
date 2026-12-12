@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#211a14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="质引力菜单" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>GRAVITY ROOM · 质引力</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="preload" as="image" href="./images/table-bg.webp" />
+  <link rel="preload" as="image" href="./images/drinks/01-cover.webp" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 沉浸式餐桌木纹背景与吧台暖光氛围层 -->
+  <div class="table-backdrop" aria-hidden="true">
+    <div class="table-wood"></div>
+    <div class="table-light"></div>
+    <div class="table-vignette"></div>
+  </div>
+
+  <!-- 顶部极简悬浮胶囊切换栏 -->
+  <header class="top-nav" role="navigation" aria-label="菜单切换">
+    <div class="mode-capsule" id="modeCapsule">
+      <div class="capsule-indicator" id="capsuleIndicator" aria-hidden="true"></div>
+      <button type="button" class="capsule-btn is-active" data-mode="drinks" aria-pressed="true">门店酒单</button>
+      <span class="capsule-divider" aria-hidden="true"></span>
+      <button type="button" class="capsule-btn" data-mode="food" aria-pressed="false">门店餐单</button>
+    </div>
+  </header>
+
+  <!-- 缩放状态下的极简还原浮标（默认隐藏，仅放大时浮现） -->
+  <button type="button" class="zoom-reset-pill" id="zoomResetBtn" aria-label="还原画面大小">还原大小</button>
+
+  <main class="stage-root" id="stageRoot">
+    <!-- ==================== 视图一：门店酒单（10 页阶梯式上翻 + 双黄铜钉） ==================== -->
+    <section class="menu-view view-drinks is-active" id="drinksView" aria-label="门店酒单">
+      <div class="zoom-viewport" id="drinksZoomViewport">
+        <div class="zoom-canvas" id="drinksZoomCanvas">
+          <!-- 冷灰色石纹硬质底板 -->
+          <div class="stone-board" id="stoneBoard">
+            <!-- 顶部双黄铜平头子母钉装帧区 -->
+            <div class="binding-header" id="bindingHeader">
+              <div class="brass-screw brass-screw-left" aria-hidden="true">
+                <span class="screw-slot"></span>
+              </div>
+              <div class="brass-screw brass-screw-right" aria-hidden="true">
+                <span class="screw-slot"></span>
+              </div>
+
+              <!-- 翻上去收拢在双钉下方的纸张叠层 -->
+              <div class="flipped-dock" id="flippedDock" role="button" tabindex="0" aria-label="轻点翻回上一页">
+                <div class="dock-pages" id="dockPages"></div>
+                <div class="dock-bar">
+                  <span class="dock-hint" id="dockHint">轻点或下滑翻回</span>
+                  <button type="button" class="dock-cover-btn" id="dockCoverBtn">回到封面</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10 页阶梯式 300g 卡纸叠层容器（由 JS 按精确 1:1 物理尺寸渲染） -->
+            <div class="sheets-stage" id="sheetsStage"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部极简提示（首次进入淡入，操作后渐隐） -->
+      <div class="subtle-whisper" id="drinksWhisper">上滑翻页 · 轻点黑条直达 · 双指放大</div>
+    </section>
+
+    <!-- ==================== 视图二：门店餐单（三折页展开 + 舒适阅读） ==================== -->
+    <section class="menu-view view-food" id="foodView" aria-label="门店餐单" aria-hidden="true">
+      <!-- 状态 A & 过场：合起封面与 3D 三折展开舞台 -->
+      <div class="food-trifold-stage is-visible" id="foodTrifoldStage">
+        <div class="trifold-book is-closed" id="trifoldBook">
+          <!-- 左折（展开后为第 1 折：先来一点 / 一起吃） -->
+          <div class="trifold-wing wing-left" id="wingLeft">
+            <div class="panel-face face-front">
+              <img src="./images/food/01-cover.webp" alt="餐单封面" draggable="false" />
+              <div class="cover-edge-stack" aria-hidden="true"></div>
+              <div class="paper-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="panel-face face-back">
+              <img src="./images/food/02-left.webp" alt="先来一点与一起吃" draggable="false" />
+              <div class="crease-shadow crease-right" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- 中折（第 2 折：炉火与热锅 / 毕节这一口） -->
+          <div class="trifold-wing wing-center" id="wingCenter">
+            <div class="panel-face face-inner">
+              <img src="./images/food/03-center.webp" alt="炉火与热锅与毕节这一口" draggable="false" />
+              <div class="crease-shadow crease-left" aria-hidden="true"></div>
+              <div class="crease-shadow crease-right" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- 右折（第 3 折：一碗一盘 / 最后一点甜） -->
+          <div class="trifold-wing wing-right" id="wingRight">
+            <div class="panel-face face-inner">
+              <img src="./images/food/04-right.webp" alt="一碗一盘与最后一点甜" draggable="false" />
+              <div class="crease-shadow crease-left" aria-hidden="true"></div>
+            </div>
+            <div class="panel-face face-outer-back">
+              <img src="./images/food/05-guide.webp" alt="店铺指南" draggable="false" />
+            </div>
+          </div>
+        </div>
+        <div class="subtle-whisper food-cover-whisper" id="foodCoverWhisper">轻点封面展开餐单</div>
+      </div>
+
+      <!-- 状态 B：展开后单折聚焦阅读视图（默认） -->
+      <div class="food-focus-stage" id="foodFocusStage" aria-hidden="true">
+        <div class="zoom-viewport" id="foodFocusZoomViewport">
+          <div class="zoom-canvas" id="foodFocusZoomCanvas">
+            <div class="focus-carousel-viewport" id="focusCarouselViewport">
+              <div class="focus-track" id="focusTrack">
+                <article class="focus-slide" data-slide="0">
+                  <div class="paper-card">
+                    <img src="./images/food/02-left.webp" alt="先来一点与一起吃" draggable="false" />
+                  </div>
+                </article>
+                <article class="focus-slide" data-slide="1">
+                  <div class="paper-card">
+                    <img src="./images/food/03-center.webp" alt="炉火与热锅与毕节这一口" draggable="false" />
+                  </div>
+                </article>
+                <article class="focus-slide" data-slide="2">
+                  <div class="paper-card">
+                    <img src="./images/food/04-right.webp" alt="一碗一盘与最后一点甜" draggable="false" />
+                  </div>
+                </article>
+                <article class="focus-slide" data-slide="3">
+                  <div class="paper-card">
+                    <img src="./images/food/05-guide.webp" alt="店铺指南" draggable="false" />
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 极简折页指示点 -->
+        <div class="focus-dots" id="focusDots" aria-label="餐单页码">
+          <button type="button" class="focus-dot is-active" data-slide="0" aria-label="第一折"></button>
+          <button type="button" class="focus-dot" data-slide="1" aria-label="第二折"></button>
+          <button type="button" class="focus-dot" data-slide="2" aria-label="第三折"></button>
+          <button type="button" class="focus-dot" data-slide="3" aria-label="店铺指南"></button>
+        </div>
+      </div>
+
+      <!-- 状态 C：三折全景视图 -->
+      <div class="food-panorama-stage" id="foodPanoramaStage" aria-hidden="true">
+        <div class="zoom-viewport" id="foodPanoZoomViewport">
+          <div class="zoom-canvas" id="foodPanoZoomCanvas">
+            <div class="panorama-spread" id="panoramaSpread">
+              <div class="pano-panel pano-left" data-goto-slide="0">
+                <img src="./images/food/02-left.webp" alt="先来一点与一起吃" draggable="false" />
+                <div class="crease-shadow crease-right" aria-hidden="true"></div>
+              </div>
+              <div class="pano-panel pano-center" data-goto-slide="1">
+                <img src="./images/food/03-center.webp" alt="炉火与热锅与毕节这一口" draggable="false" />
+                <div class="crease-shadow crease-left" aria-hidden="true"></div>
+                <div class="crease-shadow crease-right" aria-hidden="true"></div>
+              </div>
+              <div class="pano-panel pano-right" data-goto-slide="2">
+                <img src="./images/food/04-right.webp" alt="一碗一盘与最后一点甜" draggable="false" />
+                <div class="crease-shadow crease-left" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 餐单底部极简控制条（展开后浮现） -->
+      <nav class="food-bottom-bar" id="foodBottomBar" aria-label="餐单视图切换">
+        <button type="button" class="food-bar-btn" id="btnCloseCover">合起封面</button>
+        <span class="bar-dot" aria-hidden="true"></span>
+        <button type="button" class="food-bar-btn" id="btnPanorama">三折全景</button>
+        <span class="bar-dot" aria-hidden="true"></span>
+        <button type="button" class="food-bar-btn" id="btnShopGuide">店铺指南</button>
+      </nav>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
