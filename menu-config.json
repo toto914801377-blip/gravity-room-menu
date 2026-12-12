@@ -1,0 +1,100 @@
+{
+  "_说明": "GRAVITY ROOM · 质引力 菜单总控配置文件。更换图片或调整价格后，只需修改下方 version 版本号（或直接双击「一键更新菜单.bat」自动递增），老客人手机扫码即可自动清理旧缓存并刷新最新菜单。",
+  "version": "2026.12.2",
+  "brand": "GRAVITY ROOM · 质引力",
+  "tableBackground": "images/table-bg.webp",
+  "drinks": {
+    "_说明": "酒单统一宽 20cm。增减页数只需增减下方 pages 数组里的条目，网页会自动重新计算石板总高、每页比例、阶梯黑条点击热区与 60ms 错峰翻页动画，完全不用改代码。",
+    "widthCm": 20,
+    "pages": [
+      {
+        "order": 1,
+        "title": "封面",
+        "image": "images/drinks/drink_01.webp",
+        "heightCm": 13
+      },
+      {
+        "order": 2,
+        "title": "创意咖啡 / 无酒精特调",
+        "image": "images/drinks/drink_02.webp",
+        "heightCm": 14.5
+      },
+      {
+        "order": 3,
+        "title": "小众经典",
+        "image": "images/drinks/drink_03.webp",
+        "heightCm": 16
+      },
+      {
+        "order": 4,
+        "title": "好奇心选集",
+        "image": "images/drinks/drink_04.webp",
+        "heightCm": 17.5
+      },
+      {
+        "order": 5,
+        "title": "十年之选",
+        "image": "images/drinks/drink_05.webp",
+        "heightCm": 19
+      },
+      {
+        "order": 6,
+        "title": "季节上新 · 液态共振",
+        "image": "images/drinks/drink_06.webp",
+        "heightCm": 20.5
+      },
+      {
+        "order": 7,
+        "title": "精酿啤酒",
+        "image": "images/drinks/drink_07.webp",
+        "heightCm": 22
+      },
+      {
+        "order": 8,
+        "title": "自然酒 1",
+        "image": "images/drinks/drink_08.webp",
+        "heightCm": 23.5
+      },
+      {
+        "order": 9,
+        "title": "自然酒 2",
+        "image": "images/drinks/drink_09.webp",
+        "heightCm": 25
+      },
+      {
+        "order": 10,
+        "title": "单一麦芽威士忌",
+        "image": "images/drinks/drink_10.webp",
+        "heightCm": 26.5
+      }
+    ]
+  },
+  "food": {
+    "_说明": "餐单三折页配置：cover 为合起状态封面，panels 为展开后的内页（按左/中/右顺序），guide 为店铺指南。",
+    "cover": {
+      "title": "餐单封面",
+      "image": "images/food/food_01.webp"
+    },
+    "panels": [
+      {
+        "order": 1,
+        "title": "先来一点 · 一起吃",
+        "image": "images/food/food_02.webp"
+      },
+      {
+        "order": 2,
+        "title": "炉火与热锅 · 毕节这一口",
+        "image": "images/food/food_03.webp"
+      },
+      {
+        "order": 3,
+        "title": "一碗一盘 · 最后一点甜",
+        "image": "images/food/food_04.webp"
+      }
+    ],
+    "guide": {
+      "title": "店铺指南",
+      "image": "images/food/food_05.webp"
+    }
+  }
+}

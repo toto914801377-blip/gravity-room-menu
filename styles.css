@@ -12,13 +12,15 @@
   --text-light: rgba(248, 243, 236, 0.94);
   --text-muted: rgba(240, 231, 218, 0.62);
 
-  /* 酒单 1:1 物理尺寸基准（20cm 宽，最长页 26.5cm，含石板与双钉总高约 29.9cm -> 高宽比 1.50） */
-  --sheet-w: min(87vw, 430px, calc((100dvh - 118px) / 1.50));
+  /* 酒单 1:1 物理尺寸基准（由 menu-config.json 动态覆写，增减页数自动重算无需改样式） */
+  --sheets-max-ratio: 1.325;
+  --board-total-ratio: 1.50;
+  --sheet-w: min(87vw, 430px, calc((100dvh - 118px) / var(--board-total-ratio)));
   --board-pad-x: calc(var(--sheet-w) * 0.036);
   --board-pad-top: calc(var(--sheet-w) * 0.024);
   --board-pad-bottom: calc(var(--sheet-w) * 0.038);
   --binding-h: calc(var(--sheet-w) * 0.104);
-  --sheets-max-h: calc(var(--sheet-w) * 1.325);
+  --sheets-max-h: calc(var(--sheet-w) * var(--sheets-max-ratio));
 
   /* 餐单三折页尺寸（单折原图比例 1280 / 2839 ≈ 0.451） */
   --food-panel-h: min(74dvh, 640px, calc(82vw / 0.451));
@@ -597,13 +599,13 @@ button {
   background: linear-gradient(180deg, rgba(20, 16, 12, 0.12) 0%, rgba(20, 16, 12, 0.42) 100%);
 }
 
-/* 下方露出的黑色阶梯索引条点击热区（严格贴合底部 1.5cm = 0.075W 露出区间，杜绝被上一页遮挡） */
+/* 下方露出的黑色阶梯索引条点击热区（由 menu-config.json 每页实际差值自动计算，杜绝遮挡） */
 .sheet-tab-hotspot {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: calc(var(--sheet-w) * 0.071);
+  height: calc(var(--sheet-w) * var(--step-ratio, 0.071));
   z-index: 8;
   cursor: pointer;
   background: transparent;
