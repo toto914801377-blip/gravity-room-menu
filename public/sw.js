@@ -7,7 +7,7 @@
    3. 核心页面（HTML/CSS/JS）：Stale-While-Revalidate（离线 0ms 秒开 + 有网后台静默升级）
    ========================================================================== */
 
-const SHELL_CACHE = 'gravity-shell-v2.1.0';
+const SHELL_CACHE = 'gravity-shell-v2.2.0';
 const CONFIG_CACHE = 'gravity-config-v2.0.0';
 const IMAGE_CACHE_PREFIX = 'gravity-menu-images-';
 
@@ -17,8 +17,11 @@ const SHELL_ASSETS = [
   './styles.css',
   './app.js',
   './manifest.json',
+  './apple-touch-icon.png',
+  './favicon.ico',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
 ];
 
